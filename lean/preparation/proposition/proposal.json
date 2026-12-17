@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "bipartite graphs",
+      "id": "bipartite",
+      "lean_fragment": "∃ f : Fin n → Bool, ∀ i, f (a i) ≠ f (b i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n \\ge 10",
+      "id": "threshold",
+      "lean_fragment": "10 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5(n-2)/4",
+      "id": "estimate",
+      "lean_fragment": "4 * m ≤ 5 * (n - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e24737c016f94ca86e05367bd0430ba6461a1956",
+  "reading": {
+    "en": {
+      "contribution": "Bipartiteness lowers the numerator by five before division.",
+      "credit": "Ivan Filković gives the strengthened bipartite inequality in the second clause of Theorem 1.2.",
+      "motivation": "The unrestricted estimate permits more edges even at ten vertices, where it gives eleven instead of ten.",
+      "statement": "If a plane thrackle is bipartite and $n\\ge10$, then $m\\le\\lfloor5(n-2)/4\\rfloor$.",
+      "title": "The bipartite bound for plane thrackles"
+    },
+    "zh": {
+      "contribution": "二分性使除以四之前的分子减少五。",
+      "credit": "Ivan Filković 在定理 1.2 第二部分给出二分图的加强界。",
+      "motivation": "十个顶点时一般上界是十一，二分图上界是十，两者已经不同。",
+      "statement": "若平面单交图是二分图且 $n\\ge10$，则 $m\\le\\lfloor5(n-2)/4\\rfloor$。",
+      "title": "二分平面单交图的边数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-082230-1777-BipartitePlaneThrackleFiveQuartersBound",
+  "review_scope": {
+    "boundary_cases": "The case n = 10 is included. The coloring can have an empty class in an edgeless graph. There is no connectedness requirement.",
+    "correspondence": {
+      "conclusion": "If a plane thrackle is bipartite and $n\\ge10$, then $m\\le\\lfloor5(n-2)/4\\rfloor$.",
+      "correspondence": "The unrestricted estimate permits more edges even at ten vertices, where it gives eleven instead of ten.",
+      "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+      "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges in the real plane. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints. A two-coloring of the vertices separates the ends of every edge.",
+      "reviewer": "site-review-jDfyM7w0Tno6t29UBHEYnS8sWiNjIdGLlswiHgHVsxc",
+      "scope": "A Boolean vertex label with opposite labels on every edge expresses bipartiteness. The lower threshold permits exact subtraction. Clearing the denominator is equivalent because m is integral. The earlier two bounds in the same sentence repeat Theorems 1.1 and 1.2 above. Coercing the top extended natural into WithTop gives smoothness at every finite order. See Mathlib, ContDiff/FTaylorSeries.lean, lines 118–120. Continue each regular arc slightly past its endpoints in local coordinates. Multiply its ambient coordinates by a smooth cutoff equal to one near the closed interval and supported inside the extension. Extending by zero then gives a smooth map on the real line with the same drawing and tangents.",
+      "source_statement": "If a plane thrackle is bipartite and $n\\ge10$, then $m\\le\\lfloor5(n-2)/4\\rfloor$."
+    },
+    "dependencies": "Finite types, real arithmetic, smoothness and derivatives of curves in real product spaces.",
+    "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real coordinate pairs in the plane.",
+    "nonvacuity": "Place any finite set of distinct points on a line and take no edges. A single segment also works when there are at least two vertices. Three noncollinear vertices joined as a triangle attain equality in Conway’s inequality.",
+    "preparer": "site-publication-e24737c016f94ca86e05367bd0430ba6461a1956",
+    "reviewer": "site-review-jDfyM7w0Tno6t29UBHEYnS8sWiNjIdGLlswiHgHVsxc",
+    "source_sha256": "c62fe7758421dc3244e600a4d8961e18be912650e7e2964771535bfa5e6175ab",
+    "target_digest": "2ca03b1c9fd122b573b3350aa0e2221ca5860166e5b2fed25d35e28689e90459"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Filković"
+    ],
+    "locator": "Problem 30, Partial results, bipartite clause of Theorem 1.2",
+    "path": "README.md",
+    "prior_credit": "Ivan Filković gives the strengthened bipartite inequality in the second clause of Theorem 1.2.",
+    "revision": "e24737c016f94ca86e05367bd0430ba6461a1956",
+    "sha256": "c62fe7758421dc3244e600a4d8961e18be912650e7e2964771535bfa5e6175ab"
+  },
+  "source_digest": "c62fe7758421dc3244e600a4d8961e18be912650e7e2964771535bfa5e6175ab",
+  "sources": {
+    "README.md": {
+      "sha256": "c62fe7758421dc3244e600a4d8961e18be912650e7e2964771535bfa5e6175ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.ContDiff.Basic\nimport Mathlib.Analysis.Calculus.Deriv.Basic\n\nabbrev P30 := ℝ × ℝ\n\ndef drawing30 {n m : ℕ} (p : Fin n → P30) (a b : Fin m → Fin n)\n    (c : Fin m → ℝ → P30) : Prop :=\n  Function.Injective p ∧ (∀ i, a i < b i) ∧\n  Function.Injective (fun i => (a i, b i)) ∧\n  (∀ i, c i 0 = p (a i) ∧ c i 1 = p (b i) ∧\n    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (c i) ∧ Set.InjOn (c i) (Set.Icc 0 1) ∧\n    (∀ t ∈ Set.Icc (0 : ℝ) 1, deriv (c i) t ≠ 0) ∧\n    ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ v, c i t ≠ p v) ∧\n  ∀ i j, i ≠ j →\n    (∃! z : ℝ × ℝ, z.1 ∈ Set.Icc (0 : ℝ) 1 ∧ z.2 ∈ Set.Icc (0 : ℝ) 1 ∧\n      c i z.1 = c j z.2) ∧\n    ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ u ∈ Set.Icc (0 : ℝ) 1, c i t = c j u →\n      ∀ r : ℝ, deriv (c i) t ≠ r • deriv (c j) u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (p : Fin n → P30) (a b : Fin m → Fin n) (c : Fin m → ℝ → P30),\n    drawing30 p a b c → 10 ≤ n →\n    (∃ f : Fin n → Bool, ∀ i, f (a i) ≠ f (b i)) → 4 * m ≤ 5 * (n - 2)",
+    "state": "preparing",
+    "target_digest": "2ca03b1c9fd122b573b3350aa0e2221ca5860166e5b2fed25d35e28689e90459"
+  },
+  "target_id": "proposition"
+}

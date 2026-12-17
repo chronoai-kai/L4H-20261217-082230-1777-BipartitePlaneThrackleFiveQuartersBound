@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "2ca03b1c9fd122b573b3350aa0e2221ca5860166e5b2fed25d35e28689e90459",
-      "source": {
-        "revision": "e24737c016f94ca86e05367bd0430ba6461a1956",
-        "path": "README.md",
-        "sha256": "c62fe7758421dc3244e600a4d8961e18be912650e7e2964771535bfa5e6175ab",
-        "authors": [
-          "Ivan Filković"
-        ],
-        "locator": "Problem 30, Partial results, bipartite clause of Theorem 1.2",
-        "prior_credit": "Ivan Filković gives the strengthened bipartite inequality in the second clause of Theorem 1.2."
-      },
       "reading": {
         "en": {
           "statement": "If a plane thrackle is bipartite and $n\\ge10$, then $m\\le\\lfloor5(n-2)/4\\rfloor$.",
@@ -35,7 +23,43 @@
           "title": "二分平面单交图的边数上界",
           "value": "二分性使除以四之前的分子减少五。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The case n = 10 is included. The coloring can have an empty class in an edgeless graph. There is no connectedness requirement.",
+        "correspondence": {
+          "conclusion": "If a plane thrackle is bipartite and $n\\ge10$, then $m\\le\\lfloor5(n-2)/4\\rfloor$.",
+          "correspondence": "The unrestricted estimate permits more edges even at ten vertices, where it gives eleven instead of ten.",
+          "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+          "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges in the real plane. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints. A two-coloring of the vertices separates the ends of every edge.",
+          "reviewer": "site-review-jDfyM7w0Tno6t29UBHEYnS8sWiNjIdGLlswiHgHVsxc",
+          "scope": "A Boolean vertex label with opposite labels on every edge expresses bipartiteness. The lower threshold permits exact subtraction. Clearing the denominator is equivalent because m is integral. The earlier two bounds in the same sentence repeat Theorems 1.1 and 1.2 above. Coercing the top extended natural into WithTop gives smoothness at every finite order. See Mathlib, ContDiff/FTaylorSeries.lean, lines 118–120. Continue each regular arc slightly past its endpoints in local coordinates. Multiply its ambient coordinates by a smooth cutoff equal to one near the closed interval and supported inside the extension. Extending by zero then gives a smooth map on the real line with the same drawing and tangents.",
+          "source_statement": "If a plane thrackle is bipartite and $n\\ge10$, then $m\\le\\lfloor5(n-2)/4\\rfloor$."
+        },
+        "dependencies": "Finite types, real arithmetic, smoothness and derivatives of curves in real product spaces.",
+        "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real coordinate pairs in the plane.",
+        "evidence": {
+          "audit_sha256": "4a49682cc39fea7f88eb6a32df9010137cf2f18e81e5659287037abca38335c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e85327e2cab6819e7b6790f3ed507cd5a0846093a9712d81e0f4fca5ccde48c"
+        },
+        "nonvacuity": "Place any finite set of distinct points on a line and take no edges. A single segment also works when there are at least two vertices. Three noncollinear vertices joined as a triangle attain equality in Conway’s inequality.",
+        "preparer": "site-publication-e24737c016f94ca86e05367bd0430ba6461a1956",
+        "reviewer": "site-review-jDfyM7w0Tno6t29UBHEYnS8sWiNjIdGLlswiHgHVsxc",
+        "source_sha256": "c62fe7758421dc3244e600a4d8961e18be912650e7e2964771535bfa5e6175ab",
+        "target_digest": "2ca03b1c9fd122b573b3350aa0e2221ca5860166e5b2fed25d35e28689e90459"
+      },
+      "source": {
+        "authors": [
+          "Ivan Filković"
+        ],
+        "locator": "Problem 30, Partial results, bipartite clause of Theorem 1.2",
+        "path": "README.md",
+        "prior_credit": "Ivan Filković gives the strengthened bipartite inequality in the second clause of Theorem 1.2.",
+        "revision": "e24737c016f94ca86e05367bd0430ba6461a1956",
+        "sha256": "c62fe7758421dc3244e600a4d8961e18be912650e7e2964771535bfa5e6175ab"
+      },
+      "state": "ready",
+      "target_digest": "2ca03b1c9fd122b573b3350aa0e2221ca5860166e5b2fed25d35e28689e90459"
     }
   }
 }

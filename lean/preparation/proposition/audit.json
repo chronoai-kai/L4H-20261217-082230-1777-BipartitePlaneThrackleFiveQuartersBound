@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "十点时给出十条边的上限，一般上界在相同阶数允许十一条。",
+      "clause": "bipartite",
+      "conclusion": "四倍边数受五倍的顶点数减二之差限制，正好编码更强的整数界。",
+      "definitions": "布尔值代表两个顶点部类，边的两个端点必须取不同布尔值。 本条依据为 ∃ f : Fin n → Bool, ∀ i, f (a i) ≠ f (b i)。",
+      "dependencies": "使用二分图专门的放电估计，普通上界的常数项不足以推出它。",
+      "hypotheses": "满足平面绘图条件且二分，不要求两个部类等大，也允许孤立顶点。",
+      "nonvacuity": "取十点一条边，将端点染不同颜色，孤立顶点可任意着色。",
+      "quantifiers": "任给十点以上含十点的有限单交图，每幅图仅需要存在一种合规着色。",
+      "scope_and_credit": "原文定理一之二第二部分明确给出更强的估计和单独的起始阶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "十点时给出十条边的上限，一般上界在相同阶数允许十一条。",
+      "clause": "threshold",
+      "conclusion": "四倍边数受五倍的顶点数减二之差限制，正好编码更强的整数界。",
+      "definitions": "布尔值代表两个顶点部类，边的两个端点必须取不同布尔值。 本条依据为 10 ≤ n。",
+      "dependencies": "使用二分图专门的放电估计，普通上界的常数项不足以推出它。",
+      "hypotheses": "满足平面绘图条件且二分，不要求两个部类等大，也允许孤立顶点。",
+      "nonvacuity": "取十点一条边，将端点染不同颜色，孤立顶点可任意着色。",
+      "quantifiers": "任给十点以上含十点的有限单交图，每幅图仅需要存在一种合规着色。",
+      "scope_and_credit": "原文定理一之二第二部分明确给出更强的估计和单独的起始阶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "十点时给出十条边的上限，一般上界在相同阶数允许十一条。",
+      "clause": "estimate",
+      "conclusion": "四倍边数受五倍的顶点数减二之差限制，正好编码更强的整数界。",
+      "definitions": "布尔值代表两个顶点部类，边的两个端点必须取不同布尔值。 本条依据为 4 * m ≤ 5 * (n - 2)。",
+      "dependencies": "使用二分图专门的放电估计，普通上界的常数项不足以推出它。",
+      "hypotheses": "满足平面绘图条件且二分，不要求两个部类等大，也允许孤立顶点。",
+      "nonvacuity": "取十点一条边，将端点染不同颜色，孤立顶点可任意着色。",
+      "quantifiers": "任给十点以上含十点的有限单交图，每幅图仅需要存在一种合规着色。",
+      "scope_and_credit": "原文定理一之二第二部分明确给出更强的估计和单独的起始阶数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e85327e2cab6819e7b6790f3ed507cd5a0846093a9712d81e0f4fca5ccde48c",
+  "repository": "lean4human/L4H-20261217-082230-1777-BipartitePlaneThrackleFiveQuartersBound",
+  "reviewer_operation": "site-review-jDfyM7w0Tno6t29UBHEYnS8sWiNjIdGLlswiHgHVsxc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "任给十点以上含十点的有限单交图，每幅图仅需要存在一种合规着色。布尔值代表两个顶点部类，边的两个端点必须取不同布尔值。满足平面绘图条件且二分，不要求两个部类等大，也允许孤立顶点。四倍边数受五倍的顶点数减二之差限制，正好编码更强的整数界。十点时给出十条边的上限，一般上界在相同阶数允许十一条。取十点一条边，将端点染不同颜色，孤立顶点可任意着色。使用二分图专门的放电估计，普通上界的常数项不足以推出它。原文定理一之二第二部分明确给出更强的估计和单独的起始阶数。第2页定理1.2第二部分用两色异端点表达二分，十点时给出十边，一般估计允许十一边。",
+  "source_digest": "c62fe7758421dc3244e600a4d8961e18be912650e7e2964771535bfa5e6175ab",
+  "target_id": "proposition"
+}
