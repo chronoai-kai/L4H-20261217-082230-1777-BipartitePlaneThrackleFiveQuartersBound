@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-082230-1777-BipartitePlaneThrackleFiveQuartersBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "2ca03b1c9fd122b573b3350aa0e2221ca5860166e5b2fed25d35e28689e90459",
+      "source": {
+        "revision": "e24737c016f94ca86e05367bd0430ba6461a1956",
+        "path": "README.md",
+        "sha256": "c62fe7758421dc3244e600a4d8961e18be912650e7e2964771535bfa5e6175ab",
+        "authors": [
+          "Ivan Filković"
+        ],
+        "locator": "Problem 30, Partial results, bipartite clause of Theorem 1.2",
+        "prior_credit": "Ivan Filković gives the strengthened bipartite inequality in the second clause of Theorem 1.2."
+      },
+      "reading": {
+        "en": {
+          "statement": "If a plane thrackle is bipartite and $n\\ge10$, then $m\\le\\lfloor5(n-2)/4\\rfloor$.",
+          "title": "The bipartite bound for plane thrackles",
+          "value": "Bipartiteness lowers the numerator by five before division."
+        },
+        "zh": {
+          "statement": "若平面单交图是二分图且 $n\\ge10$，则 $m\\le\\lfloor5(n-2)/4\\rfloor$。",
+          "title": "二分平面单交图的边数上界",
+          "value": "二分性使除以四之前的分子减少五。"
+        }
+      }
+    }
+  }
 }
