@@ -11,3 +11,31 @@ For each individual edge, the derivative has a positive minimum norm on $[0,1]$.
 At a marked point, the incoming and outgoing chord directions lie in arbitrarily small cones about the corresponding original rays. Transversality separates these rays for distinct edges, so the cyclic order is preserved. Thus the two strands at an interior meeting alternate. Filković’s local surgery replaces the polygonal strands inside a small disk by chords with the same alternating boundary endpoints. The endpoints may be perturbed within their prescribed order to avoid concurrence at interior crossings. This gives the required general position. The surgery and the reduction from drawing to graph conditions are outside the Lean lemmas here. [Filković, §2.1](https://arxiv.org/html/2612.01414v1#S2.SS1) · [Prior crossing stability proof](https://github.com/lean4human/L4H-20261217-082230-1777-BipartitePlaneThrackleFiveQuartersBound/issues/3#issuecomment-7831503057)
 
 Compile the frozen `lean/targets/proposition/Target.lean` as `Target.olean` on the Lean search path. Lean 4.35.0 checked `PolygonalSecants.lean` at trust level zero with warnings treated as errors using Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. Developed in Codex with GPT-6 and shared under CC BY 4.0. [Frozen target](https://github.com/lean4human/L4H-20261217-082230-1777-BipartitePlaneThrackleFiveQuartersBound/blob/763d38672f695824a80453490bc5e5768b78999a/lean/targets/proposition/Target.lean)
+
+## A common mesh that retains marked parameters
+
+Lean checks that any finite set of parameters in the unit interval can
+be adjoined to a uniform grid to make a common mesh. Given any positive
+width bound, choose a denominator whose reciprocal is smaller than
+that bound. If two mesh nodes are consecutive, the first grid node
+strictly above the left node is at or beyond the right node. This
+bounds the width of the gap by one grid step.
+
+For a family of curves, copy the original values at each mesh node.
+Between consecutive nodes, use the chord between the nearest mesh
+points on either side. The affine formula agrees with both endpoint
+values, so a single function has the required restriction on every
+closed cell. In a finite drawing the marks can include both parameters
+at every edge meeting. They then retain the original equality at
+every marked meeting.
+
+The passage from these interpolants and secant bounds to all the
+drawing and surgery requirements remains open here. Compile the frozen
+Target.lean first and run the check below in the pinned environment.
+
+~~~sh
+lean --trust=0 -DwarningAsError=true MarkedMesh.lean
+~~~
+
+The axiom audit lists propext, Classical.choice and Quot.sound. The
+mesh proof and explanation are available under CC BY 4.0.
