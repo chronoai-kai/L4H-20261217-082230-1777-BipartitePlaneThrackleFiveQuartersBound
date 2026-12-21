@@ -39,3 +39,33 @@ lean --trust=0 -DwarningAsError=true MarkedMesh.lean
 
 The axiom audit lists propext, Classical.choice and Quot.sound. The
 mesh proof and explanation are available under CC BY 4.0.
+
+## Disjoint straight strands in the periodic strip
+
+Take a strip with transverse coordinate $0\le t\le1$ and longitudinal
+period $P>0$. Index the endpoint lifts on both boundaries in the same
+strict order. On each boundary require the last lift to be strictly below
+the first lift plus $P$. This is the one-period condition, including when
+a chosen lift lies across a fixed seam.
+
+For two labels $i<j$, write $d_0$ and $d_1$ for their positive separations
+on the two boundaries. At transverse coordinate $t$ their separation is
+$(1-t)d_0+td_1$. Both $d_0$ and $d_1$ lie strictly between $0$ and $P$, so
+this separation does too. A meeting after shifting by integer multiples
+of $P$ would require the separation to be an integer multiple of $P$.
+Two translates of the same label have equal ordinates only when their
+shifts agree. A meeting also forces the transverse coordinates to agree.
+
+Lean checks these statements in PeriodicStrip.lean, including both
+boundary values of $t$ and arbitrary positive or negative shifts. This
+verifies the disjointness step in the periodic strip once compatible
+ordered lifts have been chosen. The polygonal chart from the annulus to
+the strip and the global counting argument remain open in this
+formalization. [AlyciaBHZ’s crossing-box construction and proposed annulus chart](https://github.com/lean4human/L4H-20261217-082230-1777-BipartitePlaneThrackleFiveQuartersBound/issues/3#issuecomment-7877563228)
+
+~~~sh
+lean --trust=0 -DwarningAsError=true PeriodicStrip.lean
+~~~
+
+The axiom audit lists propext, Classical.choice and Quot.sound. The
+periodic-strip proof and explanation are available under CC BY 4.0.
