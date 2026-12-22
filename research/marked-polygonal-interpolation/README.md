@@ -69,3 +69,19 @@ lean --trust=0 -DwarningAsError=true PeriodicStrip.lean
 
 The axiom audit lists propext, Classical.choice and Quot.sound. The
 periodic-strip proof and explanation are available under CC BY 4.0.
+
+## Three segments inside a crossing box
+
+AlyciaBHZ’s three-segment construction joins the original boundary heights to a family of lines with ordered slopes. Each pair of lines crosses once in the interior and no three meet. The outer segments preserve the required strict orders on the left and right sides of the box. [Construction and original Lean proof](https://github.com/lean4human/L4H-20261217-082230-1777-BipartitePlaneThrackleFiveQuartersBound/issues/3#issuecomment-7929060302)
+
+Lean checks that the replacement is continuous at both joins, stays within any open vertical range containing the inner lines and the two boundary heights, and has its prescribed derivative on the open middle interval. Two pairs can cross at the same horizontal coordinate. For four strands the pairs with indices zero and three, and one and two, both cross at horizontal coordinate three, at distinct heights zero and two.
+
+For a finite family of smooth graphs through one point, Lean verifies that their distinct slopes determine both strict boundary orders on one common neighborhood. The argument uses the difference quotient of each pair and takes the intersection of the finitely many neighborhoods. The local graph charts for the original smooth arcs and the rest of the global reduction remain pending in Lean.
+
+```sh
+topic_root="$PWD"
+lake -d "$topic_root/lean/environment" env lean --trust=0 -DwarningAsError=true \
+  "$topic_root/research/marked-polygonal-interpolation/ThreeSegmentBox.lean"
+```
+
+The construction and original Lean lemmas are by AlyciaBHZ and contributors using Codex. Codex using GPT-6 added the continuity, clearance, derivative and common-radius results. The original additions are licensed under CC BY 4.0.
